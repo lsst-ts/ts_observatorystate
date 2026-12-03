@@ -4,4 +4,4 @@ ts_observatorystate
 
 
 
-.. Add a brief (few sentence) description of what this package provides.
+ts_observatorystate is a REST web service to create and manage revisions to the Observatory State stream handled by the Scheduler CSC.
