@@ -25,3 +25,5 @@ pytest_session.txt
 .isort.cfg
 .ruff.toml
 towncrier.toml
+
+python/ts_observatorystate.egg-info/
