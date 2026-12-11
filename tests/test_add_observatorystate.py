@@ -77,9 +77,10 @@ async def test_add_observatorystate(postgresql: psycopg.Connection) -> None:
             response = await client.post("/observatorystate/states" + suffix, json=add_args)
             state = assert_good_add_response(response=response, add_args=add_args)
             assert state["note"] is None
+            assert state["timestamp"] is None
 
         # Add an observatory state with all fields specified.
-        add_args_with_note = dict(add_args, note="A note")
+        add_args_with_note = dict(add_args, note="A note", timestamp="2026-12-11T12:34:56.789000")
         response = await client.post("/observatorystate/states", json=add_args_with_note)
         assert_good_add_response(response=response, add_args=add_args_with_note)
 

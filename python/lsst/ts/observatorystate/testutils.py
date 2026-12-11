@@ -371,6 +371,7 @@ def random_state() -> StateDictT:
         note=random_str(nchar=20),
         user_id=random_str(nchar=14),
         user_agent=random_str(nchar=12),
+        timestamp=random_date() if random.random() > 0.2 else None,
         date_added=random_date(),
         is_valid=True,
         date_invalidated=None,

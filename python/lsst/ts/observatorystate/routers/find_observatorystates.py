@@ -97,6 +97,18 @@ async def find_observatorystates(
         description="Maximum date the observatory state was added, exclusive; "
         "TAI as an ISO string with no timezone information",
     ),
+    min_timestamp: None | datetime.datetime = fastapi.Query(
+        default=None,
+        description="Minimum custom timestamp, inclusive; an ISO string with no timezone information",
+    ),
+    max_timestamp: None | datetime.datetime = fastapi.Query(
+        default=None,
+        description="Maximum custom timestamp, exclusive; an ISO string with no timezone information",
+    ),
+    has_timestamp: None | bool = fastapi.Query(
+        default=None,
+        description="Does this observatory state have a non-null timestamp?",
+    ),
     is_valid: TriState = fastapi.Query(
         default=TriState.true,
         description="Is the observatory state valid? (False if deleted or superseded)",
@@ -155,6 +167,9 @@ async def find_observatorystates(
         "user_agents",
         "min_date_added",
         "max_date_added",
+        "min_timestamp",
+        "max_timestamp",
+        "has_timestamp",
         "is_valid",
         "has_parent_id",
     )

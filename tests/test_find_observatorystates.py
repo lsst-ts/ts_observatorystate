@@ -217,7 +217,7 @@ async def test_find_observatorystates(postgresql: psycopg.Connection) -> None:
         find_args_predicates: list[tuple[dict[str, typing.Any], collections.abc.Callable]] = list()
 
         # Range arguments: min_<field>, max_<field>.
-        for field in ("date_added",):
+        for field in ("date_added", "timestamp"):
             values = sorted(state[field] for state in states if state[field] is not None)
             assert len(values) >= 4, f"not enough values for {field}"
             min_name = f"min_{field}"
@@ -300,7 +300,7 @@ async def test_find_observatorystates(postgresql: psycopg.Connection) -> None:
             find_args_predicates.append(({field: value}, test_contains))
 
         # has_<field> arguments (for fields that may be null).
-        for field in ("parent_id",):
+        for field in ("parent_id", "timestamp"):
             arg_name = f"has_{field}"
 
             @DocStringDecorator(f"state[{field!r}] is not None")

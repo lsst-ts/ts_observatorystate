@@ -21,6 +21,7 @@
 
 __all__ = ["edit_observatorystate"]
 
+import datetime
 import http
 
 import astropy.time
@@ -40,6 +41,10 @@ async def edit_observatorystate(
     status: None | int = fastapi.Body(default=None, description="Observatory state status (integer bitmask)"),
     statusLabels: None | str = fastapi.Body(default=None, description="Human-readable labels of the status"),
     note: None | str = fastapi.Body(default=None, description="Note explaining the revision"),
+    timestamp: None | datetime.datetime = fastapi.Body(
+        default=None,
+        description="Custom timestamp for tracking purposes; an ISO string with no timezone information",
+    ),
     user_id: None | str = fastapi.Body(default=None, description="User ID"),
     user_agent: None | str = fastapi.Body(
         default=None,
@@ -87,6 +92,7 @@ async def edit_observatorystate(
         "status",
         "statusLabels",
         "note",
+        "timestamp",
         "user_id",
         "user_agent",
     ):

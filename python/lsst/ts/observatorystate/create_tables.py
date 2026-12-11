@@ -80,6 +80,7 @@ def create_observatorystate_table(metadata: sa.MetaData) -> sa.Table:
         sa.Column("note", saty.Text()),
         sa.Column("user_id", saty.String(), nullable=False),
         sa.Column("user_agent", saty.String(), nullable=False),
+        sa.Column("timestamp", saty.DateTime(), nullable=True),
         sa.Column("date_added", saty.DateTime(), nullable=False),
         sa.Column(
             "is_valid",
@@ -96,6 +97,7 @@ def create_observatorystate_table(metadata: sa.MetaData) -> sa.Table:
     for name in (
         "user_id",
         "date_added",
+        "timestamp",
     ):
         sa.Index(f"idx_{name}", table.columns[name])
 

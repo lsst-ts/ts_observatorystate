@@ -50,6 +50,11 @@ class ObservatoryState(BaseModel):
     user_id: str = Field(title="User ID.")
     user_agent: str = Field(title="User agent: the application that created the observatory state.")
 
+    timestamp: None | datetime.datetime = Field(
+        title="Optional user-supplied timestamp, for tracking purposes. "
+        "Unlike date_added and date_invalidated, this is not managed by the service."
+    )
+
     date_added: datetime.datetime = Field(title="TAI date at which the observatory state was added.")
 
     is_valid: bool = Field(description="Is this observatory state still valid (false if deleted or edited).")

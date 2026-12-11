@@ -100,6 +100,7 @@ async def test_edit_observatorystate(postgresql: psycopg.Connection) -> None:
             status=7,
             statusLabels="New status labels",
             note="New note",
+            timestamp="2026-12-11T12:34:56.789000",
             user_id="new user_id",
             user_agent="new user_agent",
         )
