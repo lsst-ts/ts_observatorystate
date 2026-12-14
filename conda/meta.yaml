@@ -1,0 +1,50 @@
+{% set data= load_setup_py_data() %}
+
+package:
+    name: ts-observatorystate
+    version: {{ data.get('version') }}
+
+source:
+    path: ../
+
+build:
+    noarch: python
+    script: {{ PYTHON }} -m pip install --no-deps --ignore-installed .
+    string: "py{{ PY_VER | replace('.', '') }}{{ PKG_HASH }}_{{ PKG_BUILDNUM }}"
+
+test:
+    requires:
+        - ts-conda-build =0.5
+        - postgresql
+        - psycopg
+        - pytest-postgresql
+    source_files:
+        - pyproject.toml
+        - python
+        - tests
+        - alembic.ini
+        - alembic
+    commands:
+        - pytest
+
+requirements:
+    host:
+        - python {{ python }}
+        - setuptools
+        - setuptools_scm
+    build:
+        - python {{ python }}
+        - setuptools
+        - setuptools_scm
+    run:
+        - python {{ python }}
+        - setuptools
+        - setuptools_scm
+        - alembic
+        - astropy
+        - asyncpg
+        - fastapi
+        - greenlet
+        - uvicorn
+        - sqlalchemy
+        - structlog
